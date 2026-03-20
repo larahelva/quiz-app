@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"> <!-- sayfa hakkında bilgi -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- -->
+    <title>Quiz Game</title> <!-- Web sekmesinde görünen kısım-->
+    <link rel="stylesheet" href="style.css"> <!-- link:css diyince kendisi bagliyor -->
+</head>
+
+<body>
+    <div class="container">
+        <div class="screen active " id="start-screen"> <!-- kutuya koyduk id verdik-->
+            <!-- İLK EKRAN-->
+            <h1> Quiz Time! </h1> <!--kutunun icine baslık attık -->
+            <p>Test your knowledge with the fun questions.</p> <!--baslıgın altına acıklama -->
+            <button id="start-btn">Start Quiz</button> <!-- start quiz yazan buton koyduk id verdik js icin -->
+        </div>
+
+        <div class="screen" id="quiz-screen"> <!-- İKİNCİ EKRAN-->
+            <div class="quiz-header">
+                <h2 id="question-text">Question goes here </h2>
+                <div class="quiz-info">
+                    <p>
+                        Question
+                        <span id="current-question">1</span>
+                        of
+                        <span id="total-questions">5</span>
+                    </p>
+                    <!--Question 1 of 5 yazdık 1'den5.2e gideceği icin span yaptık-->
+                    </p>
+
+                    <p>
+                        Score: <span id="score">0</span></p>
+                </div>
+            </div>
+            <div id="answers-container" class="answers-container">
+                <!-- Answers button buraya gelcek js kodundan sonra-->
+
+            </div>
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+        </div>
+        <div class="screen" id="result-screen"> <!--ÜCÜNCÜ EKRAN-->
+            <h1>Quiz results</h1>
+            <div class="result-info">
+                <p> You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
+                <div id="result-message">Good Job!</div>
+            </div>
+            <button id="restart-btn">Restart quiz.</button>
+        </div>
+    </div>
+    <script src="script.js" defer></script>
+</body>
+
+</html>

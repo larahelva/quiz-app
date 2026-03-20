@@ -1,0 +1,204 @@
+/* Basic reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* totali istedigime ayarlıyor onemli 100px wide kaliyo totalde padding eklendiginde degismiyo */
+
+}
+
+body {
+    background-color: antiquewhite;
+    /* bütün sayfanın arka rengini degistirdi */
+    display: flex;
+    /* blok veya satır düzeninde yerlestirdi */
+    justify-content: center;
+    /* yazıyı ortaya yatay hizadı i */
+    align-items: center;
+    /* dikey hizalama yaptı */
+    min-height: 100vh;
+    padding: 1rem;
+    /* her tarafta 16px bosluk bırak demek */
+    font-family: sans-serif;
+}
+
+.container {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    /* koseler yuvarlak */
+    box-shadow: 0 10px 30px rgba(251, 255, 0, 0.1);
+    /* kutunun altında yumusak golge */
+    width: 100%;
+    /* genislik belirler */
+    max-width: 600px;
+    /* genisligi sınırlar en fazla bu kadar olsun gibi */
+    overflow: hidden;
+    /*kutudan tasan kısmı gorunmez yapar */
+    position: relative;
+    /* konum sistemi olusturur */
+}
+
+.screen {
+    /*screen classına sahip tum divler gorunmez olur start-screen quiz-screen result-screen gorunmez*/
+    display: none;
+    padding: 2rem;
+    text-align: center;
+
+}
+
+.screen.active {
+    /*Aktif olduğunda çalıştır gibi */
+    display: block;
+
+}
+
+/* Start Screen */
+
+#start-screen h1 {
+
+    color: #ff0000;
+    /* sadece h1 baslıgının rengini degistirdi */
+    margin-bottom: 20px;
+    /* altına bosluk ekledi */
+    font-size: 2.5rem;
+    /* yazıyı büyüttü */
+}
+
+#question-text {
+    /* soru kısmını dizayn ediyoruz */
+    color: #333;
+    /*suan soru kısmını siyah yaptı*/
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    line-height: 1.4;
+}
+
+s .quiz-info {
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+
+    margin-bottom: 10px;
+}
+
+.answers-container {
+    /* cevap butonlarını tutuyor */
+    display: flex;
+    /* flexbox container yapar icindeki elemanlar degisir */
+    flex-direction: column;
+    /* elemanların dikey dizilmesini saglar row olsaydı yan yana dizilirdi*/
+    gap: 10px;
+    /* flex elemanların arasında bosluk  */
+    margin-bottom: 25px;
+    /* containerin altına bosluk koyar */
+}
+
+.answer-btn {
+    /* her cevap butonuna uygular */
+    background-color: #f8f0e5;
+    /* arka plan rengini belirler */
+    color: #333;
+    /* buton icindeki yazının rengini belirler */
+    border: 2px solid #eadbc8;
+    /* butona cerceve ekler 2px kalınlık, düz cizgi , borderin rengi */
+    border-radius: 10px;
+    /* butonun koselerini yuvarlatır */
+    padding: 1rem;
+    /* butonun ic boslugunu belirler yazu kenarlara yapısmaz */
+    cursor: pointer;
+    /* mouse butonun üstüne gelince ok --> el isaretine doner */
+    text-align: left;
+    /* Answer text sola hizalanır */
+    transition: all 0.3s ease;
+    /* butonun renk degisimini animasyonlu yapar */
+}
+
+.answer-btn:hover {
+    /* hover pseudo-classdır Mouse butonun üstüne geldiğinde calisir*/
+    background-color: #dac0ae;
+    /* hover olunca buton rengi degisir  */
+    border-color: #dac0ae;
+    /* border rengi de degisir */
+}
+
+.answer-btn.correct {
+    /* iki class birlikte oldugunda calisir */
+    background-color: #e6fff0;
+    border-color: #a3f0c4;
+    color: #28a745;
+}
+
+.answer-btn.incorrect {
+    /* iki class birlikte oldugunda calisir */
+    background-color: #fff0f0;
+    border-color: #ffbdbd;
+    color: #dc3545;
+}
+
+.progress-bar {
+    height: 10px;
+    background-color: #f8f0e5;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.progress {
+    height: 100%;
+    background-color: #e86a33;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* RESULT SCREEN */
+#result-screen h1 {
+    color: #e86a33;
+    margin-bottom: 30px;
+}
+
+.result-info {
+    background-color: #f8f0e5;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.result-info p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+#result-message {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #e86a33;
+}
+
+button {
+    background-color: #e86a33;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3 ease;
+}
+
+button:hover {
+    background-color: #d45b28;
+}
+
+/* responsive design */
+@media (max-width:500px) {
+
+    .screen padding: 1rem;
+
+
+
+    #start-screen h1 {
+        font-size: 2rem;
+
+    }
